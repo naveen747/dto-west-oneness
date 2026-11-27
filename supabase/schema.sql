@@ -92,6 +92,12 @@ alter table public.cheers        enable row level security;
 alter table public.feedback      enable row level security;
 
 revoke all on function public.cheer(text, text) from public, anon, authenticated;
+
+-- Newer Supabase projects no longer grant table access to the API roles
+-- automatically, so give the server's service_role key explicit access.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to service_role;
 grant execute on function public.cheer(text, text) to service_role;
 
 -- 8. The Oneness Cup 2026 games from the flyer (only inserted if the table is empty).
